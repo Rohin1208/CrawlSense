@@ -96,10 +96,11 @@ Other format:
 
 def _build_extract_prompt(cfg: TipsterConfig, text: str, prompt_snippet: str = "") -> str:
     hint = f"\nExtraction focus: {prompt_snippet}" if prompt_snippet else ""
+    excerpt = (text or "")[:12000]
     return (
         f"Topic: {cfg.topic.name}\n"
         f"Description: {cfg.topic.description}{hint}\n\n"
-        f"--- Page content ---\n{text or '(empty)'}"
+        f"--- Page content (bounded excerpt) ---\n{excerpt or '(empty)'}"
     )
 
 
@@ -139,7 +140,26 @@ def extract_one(
     try:
         parsed = json.loads(raw)
     except json.JSONDecodeError:
-        return False, f"JSON parse error: {raw[:80]}", tokens, cost
+        try:
+            retry_raw, retry_tokens, retry_cost = llm_module.complete_with_usage(
+                model=cfg.llm.extraction_model,
+                messages=[
+                    {"role": "system", "content": "Return ONLY one valid JSON object. No prose, no markdown fences, no explanation."},
+                    {"role": "user", "content": prompt + "\n\nReturn the extraction JSON now."},
+                ],
+                max_tokens=4096,
+                temperature=0.0,
+                api_base=cfg.llm.api_base,
+            )
+            retry_raw = retry_raw.strip()
+            if retry_raw.startswith("```"):
+                retry_raw = re.sub(r"^```[a-z]*\n?", "", retry_raw)
+                retry_raw = re.sub(r"\n?```$", "", retry_raw)
+            parsed = json.loads(retry_raw)
+            tokens += retry_tokens
+            cost += retry_cost
+        except Exception as exc:
+            return False, f"JSON parse error after retry: {exc}", tokens, cost
 
     extracted_json = json.dumps(parsed)
     # summary is present for all page types; for lists it describes the list itself

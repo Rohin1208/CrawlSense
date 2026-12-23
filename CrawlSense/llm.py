@@ -76,9 +76,11 @@ def complete_with_usage(
     result_parts: list[str] = []
     total_tokens: int = 0
     for chunk in response:
-        delta = chunk.choices[0].delta.content
-        if delta:
-            result_parts.append(delta)
+        choices = getattr(chunk, "choices", None)
+        if choices:
+            delta = getattr(choices[0].delta, "content", None)
+            if delta:
+                result_parts.append(delta)
         # Capture usage from final chunk if the API provides it
         if hasattr(chunk, "usage") and chunk.usage:
             try:

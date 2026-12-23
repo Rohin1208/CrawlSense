@@ -1,0 +1,336 @@
+2026-12-22 23:39:04  INFO      tipster                              Debug logging started — writing to /Users/rohinvashishth/Desktop/Tipster/tipster-debug.log
+2026-12-22 23:39:05  INFO      tipster.scheduler                    Scheduler started (max_crawl_workers=1, max_llm_workers=1, max_extractor_workers=1)
+2026-12-22 23:39:05  DEBUG     tipster.scheduler                    Worker 0 started
+2026-12-22 23:39:05  DEBUG     tipster.events                       [scheduler_tick]  scheduler tick — queued 10 new URL(s) (queue depth: 10) [tokens=0/500000  cost=$0.0000/$0.50]
+2026-12-22 23:39:05  INFO      tipster.extractor                    Extraction worker pool started (max_extractor_workers=1)
+2026-12-22 23:39:05  DEBUG     tipster.extractor                    Extractor worker 0 started
+2026-12-22 23:39:05  DEBUG     tipster.scheduler                    FETCH  url_id=1  https://arxiv.org/html/1706.03762
+2026-12-22 23:39:05  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/1706.03762  fetching…
+2026-12-22 23:39:05  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/1706.03762  http=200  ok=True  text_len=37464  hash=16e90a8c7dcc4a2a
+2026-12-22 23:39:05  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/1706.03762  hash=16e90a8c7dcc4a2a  existing_item=none
+2026-12-22 23:39:05  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/1706.03762  budget=[tokens=0 cost=$0.0000]
+2026-12-22 23:39:11  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/1706.03762  relevant=True  score=0.8000  reason=The text discusses a new simple network architecture, the Transformer, based solely on attention mechanisms, which is relevant to Machine Learning and AI research.  budget=[tokens=828 cost=$0.0017]
+2026-12-22 23:39:11  DEBUG     tipster.scheduler                    SAVED  item_id=1  url=https://arxiv.org/html/1706.03762  score=0.8000  is_new_source=True  text_len=37464
+2026-12-22 23:39:11  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/1706.03762  score=0.8000  score=0.80 — saved  [new source]
+2026-12-22 23:39:11  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/1706.03762  candidates=22
+2026-12-22 23:39:11  DEBUG     tipster.link_scorer                  Link discovery: 22 candidates from https://arxiv.org/html/1706.03762
+2026-12-22 23:39:11  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=1  url=https://arxiv.org/html/1706.03762  text_len=37464  hint=''
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/about  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/about/accessible_HTML.html  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/1706.03762v7  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/pdf/1706.03762v7  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/help/license/index.html  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://github.com/tensorflow/tensor2tensor  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/html/1706.03762v7/__stdout.txt  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://math.nist.gov/~BMiller/LaTeXML  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://github.com/arXiv/html_feedback/issues  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://github.com/brucemiller/LaTeXML/issues  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/about/ourmembers.html  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/help  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/help/contact.html  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/help/subscribe  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/help/policies/privacy_policy.html  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/help/web_accessibility.html  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://status.arxiv.org/  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://www.simonsfoundation.org/  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://www.sfi.org.bm/  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.events                       [link_discovered]  https://www.schmidtsciences.org/  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:39:42  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/1706.03762  budget=[tokens=4001 cost=$0.0080]
+2026-12-22 23:39:42  DEBUG     tipster.scheduler                    FETCH  url_id=2  https://arxiv.org/html/1810.04805
+2026-12-22 23:39:42  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/1810.04805  fetching…
+2026-12-22 23:39:43  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/1810.04805  http=200  ok=True  text_len=65059  hash=bfe289512cbc7d7c
+2026-12-22 23:39:43  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/1810.04805  hash=bfe289512cbc7d7c  existing_item=none
+2026-12-22 23:39:43  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/1810.04805  budget=[tokens=4001 cost=$0.0080]
+2026-12-22 23:40:42  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=1  url=https://arxiv.org/html/1706.03762  reason=JSON parse error: Here is the list of references in a more readable format:
+
+1. Hochreiter, S., Be
+2026-12-22 23:40:42  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/1706.03762  JSON parse error: Here is the list of references in a more readable format:
+
+1. 
+2026-12-22 23:40:48  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/1810.04805  relevant=True  score=0.9000  reason=The content excerpt is directly related to AI ML research, specifically focusing on BERT, a pre-training method for deep bidirectional representations, and its applications in natural language processing tasks.  budget=[tokens=8498 cost=$0.0170]
+2026-12-22 23:40:48  DEBUG     tipster.scheduler                    SAVED  item_id=2  url=https://arxiv.org/html/1810.04805  score=0.9000  is_new_source=False  text_len=65059
+2026-12-22 23:40:48  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/1810.04805  score=0.9000  score=0.90 — saved
+2026-12-22 23:40:48  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/1810.04805  candidates=34
+2026-12-22 23:40:48  DEBUG     tipster.link_scorer                  Link discovery: 15 candidates from https://arxiv.org/html/1810.04805
+2026-12-22 23:40:48  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=2  url=https://arxiv.org/html/1810.04805  text_len=65059  hint=''
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/1810.04805v2  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://github.com/google-research/bert  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://gluebenchmark.com/leaderboard  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://gluebenchmark.com/faq  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://doi.org/10.18653/v1/S17-2001  score=1.0000  recrawl=periodic every 168h → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://www.aclweb.org/anthology/D17-1070  score=1.0000  recrawl=periodic every 168h → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1606.08415  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1801.06146  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1705.00557  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://openreview.net/forum?id=rJvJXZb0W  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  http://www.aclweb.org/anthology/D14-1162  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://blog.openai.com/language-unsupervised  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:41:16  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/html/1810.04805v2/__stdout.txt  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:41:16  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/1810.04805  budget=[tokens=11589 cost=$0.0232]
+2026-12-22 23:41:17  DEBUG     tipster.scheduler                    FETCH  url_id=3  https://arxiv.org/html/2005.14165
+2026-12-22 23:41:17  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/2005.14165  fetching…
+2026-12-22 23:41:18  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/2005.14165  http=200  ok=True  text_len=220242  hash=4e5b8529bed6e6fb
+2026-12-22 23:41:18  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/2005.14165  hash=4e5b8529bed6e6fb  existing_item=none
+2026-12-22 23:41:18  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/2005.14165  budget=[tokens=11589 cost=$0.0232]
+2026-12-22 23:42:16  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=2  url=https://arxiv.org/html/1810.04805  reason=JSON parse error: Here is the reformatted text:
+
+**A.5 Illustrations of Fine-tuning on Different T
+2026-12-22 23:42:16  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/1810.04805  JSON parse error: Here is the reformatted text:
+
+**A.5 Illustrations of Fine-tun
+2026-12-22 23:42:21  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/2005.14165  relevant=True  score=0.9000  reason=The content excerpt discusses recent advancements in language models, their pre-training and fine-tuning methods, and their performance on various NLP tasks, which is directly related to the topic of AI ML Research.  budget=[tokens=16054 cost=$0.0321]
+2026-12-22 23:42:21  DEBUG     tipster.scheduler                    SAVED  item_id=3  url=https://arxiv.org/html/2005.14165  score=0.9000  is_new_source=False  text_len=220242
+2026-12-22 23:42:21  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/2005.14165  score=0.9000  score=0.90 — saved
+2026-12-22 23:42:21  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/2005.14165  candidates=25
+2026-12-22 23:42:21  DEBUG     tipster.link_scorer                  Link discovery: 11 candidates from https://arxiv.org/html/2005.14165
+2026-12-22 23:42:21  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=3  url=https://arxiv.org/html/2005.14165  text_len=220242  hint=''
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/2005.14165v4  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/pdf/2005.14165v4  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://commoncrawl.org/the-data  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://github.com/openai/gpt-3  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://newser.com/  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://spark.apache.org/docs/latest/api/python/pyspark.ml.html  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://github.com/openai/gpt-3/blob/master/overlap_frequency.md  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/html/2005.14165v4/__stdout.txt  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/about/major_funders.html  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:42:40  DEBUG     tipster.events                       [link_discovered]  https://info.arxiv.org/help/subscribe.html  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:42:40  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/2005.14165  budget=[tokens=18608 cost=$0.0372]
+2026-12-22 23:42:40  DEBUG     tipster.scheduler                    FETCH  url_id=4  https://arxiv.org/html/2103.14045
+2026-12-22 23:42:40  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/2103.14045  fetching…
+2026-12-22 23:42:41  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/2103.14045  http=200  ok=True  text_len=36900  hash=99e2948f5bb6e867
+2026-12-22 23:42:41  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/2103.14045  hash=99e2948f5bb6e867  existing_item=none
+2026-12-22 23:42:41  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/2103.14045  budget=[tokens=18608 cost=$0.0372]
+2026-12-22 23:43:59  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=3  url=https://arxiv.org/html/2005.14165  reason=JSON parse error: Here are the references in the format you requested:
+
+1. **110** Qiu Ran, Yankai
+2026-12-22 23:43:59  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/2005.14165  JSON parse error: Here are the references in the format you requested:
+
+1. **110
+2026-12-22 23:44:03  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/2103.14045  relevant=False  score=0.0000  reason=The content is not related to AI ML research, advances, methods, models, and applications.  budget=[tokens=23619 cost=$0.0472]
+2026-12-22 23:44:03  DEBUG     tipster.events                       [triage_irrelevant]  https://arxiv.org/html/2103.14045  score=0.0000  score=0.00 — The content is not related to AI ML research, advances, methods, models, and app
+2026-12-22 23:44:03  DEBUG     tipster.scheduler                    FETCH  url_id=5  https://arxiv.org/html/2303.08774
+2026-12-22 23:44:03  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/2303.08774  fetching…
+2026-12-22 23:44:03  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/2303.08774  http=200  ok=True  text_len=102688  hash=45c09ed3fcb72e07
+2026-12-22 23:44:03  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/2303.08774  hash=45c09ed3fcb72e07  existing_item=none
+2026-12-22 23:44:03  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/2303.08774  budget=[tokens=23619 cost=$0.0472]
+2026-12-22 23:44:05  DEBUG     tipster.events                       [scheduler_tick]  scheduler tick — queued 47 new URL(s) (queue depth: 52) [tokens=23619/500000  cost=$0.0472/$0.50]
+2026-12-22 23:44:08  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/2303.08774  relevant=True  score=0.9000  reason=The content excerpt discusses the development and capabilities of GPT-4, a large-scale, multimodal model, and its performance on various professional and academic benchmarks, making it directly on-topic with the AI ML Research topic.  budget=[tokens=24574 cost=$0.0491]
+2026-12-22 23:44:08  DEBUG     tipster.scheduler                    SAVED  item_id=4  url=https://arxiv.org/html/2303.08774  score=0.9000  is_new_source=False  text_len=102688
+2026-12-22 23:44:08  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/2303.08774  score=0.9000  score=0.90 — saved
+2026-12-22 23:44:08  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/2303.08774  candidates=46
+2026-12-22 23:44:08  DEBUG     tipster.link_scorer                  Link discovery: 21 candidates from https://arxiv.org/html/2303.08774
+2026-12-22 23:44:08  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=4  url=https://arxiv.org/html/2303.08774  text_len=102688  hint=''
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/2303.08774v6  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/pdf/2303.08774v6  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://github.com/openai/evals  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://www.reddit.com/r/hmmm/comments/ubab5v/hmmm  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://openreview.net/forum?id=HyzdRiR9Y7  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://github.com/inverse-scaling/prize  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://irmckenzie.co.uk/round1  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://openai.com/blog/openai-api  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/P19-1472  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/N19-1246  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://openai.com/blog/chatgpt  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://openai.com/research/gpt-4  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/2022.acl-long.229  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://openai.com/blog/how-should-ai-systems-behave  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://openai.com/blog/our-approach-to-alignment-research  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://blog.prepscholar.com/how-to-calculate-sat-score  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://www.albert.io/blog  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  http://amc-reg.maa.org/Reports/GeneralReports.aspx  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://blog.prepscholar.com/sat-percentiles-and-score-rankings  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://magoosh.com/gre/gre-score-percentiles  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:44:42  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/html/2303.08774v6/__stdout.txt  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:44:42  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/2303.08774  budget=[tokens=28039 cost=$0.0561]
+2026-12-22 23:44:42  DEBUG     tipster.scheduler                    FETCH  url_id=6  https://arxiv.org/html/1812.04948
+2026-12-22 23:44:42  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/1812.04948  fetching…
+2026-12-22 23:44:42  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/1812.04948  http=200  ok=True  text_len=44959  hash=3c32d3213af785cb
+2026-12-22 23:44:42  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/1812.04948  hash=3c32d3213af785cb  existing_item=none
+2026-12-22 23:44:42  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/1812.04948  budget=[tokens=28039 cost=$0.0561]
+2026-12-22 23:45:22  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=4  url=https://arxiv.org/html/2303.08774  reason=JSON parse error: I'll provide the answers to the questions and explain the reasoning behind each 
+2026-12-22 23:45:22  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/2303.08774  JSON parse error: I'll provide the answers to the questions and explain the reas
+2026-12-22 23:45:34  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/1812.04948  relevant=True  score=0.9000  reason=The content excerpt is directly related to AI ML research, specifically generative adversarial networks and style-based generator architectures, which are relevant to the topic of AI ML Research.  budget=[tokens=31869 cost=$0.0637]
+2026-12-22 23:45:34  DEBUG     tipster.scheduler                    SAVED  item_id=5  url=https://arxiv.org/html/1812.04948  score=0.9000  is_new_source=False  text_len=44959
+2026-12-22 23:45:34  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/1812.04948  score=0.9000  score=0.90 — saved
+2026-12-22 23:45:34  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/1812.04948  candidates=20
+2026-12-22 23:45:34  DEBUG     tipster.link_scorer                  Link discovery: 4 candidates from https://arxiv.org/html/1812.04948
+2026-12-22 23:45:34  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=5  url=https://arxiv.org/html/1812.04948  text_len=44959  hint=''
+2026-12-22 23:45:46  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/1812.04948v3  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:45:46  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/pdf/1812.04948v3  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:45:46  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/html/1812.04948v3/__stdout.txt  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:45:46  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/1812.04948  budget=[tokens=34247 cost=$0.0685]
+2026-12-22 23:45:46  DEBUG     tipster.scheduler                    FETCH  url_id=7  https://arxiv.org/html/1912.04958
+2026-12-22 23:45:46  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/1912.04958  fetching…
+2026-12-22 23:45:47  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/1912.04958  http=200  ok=True  text_len=71364  hash=3318221f17b13fdc
+2026-12-22 23:45:47  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/1912.04958  hash=3318221f17b13fdc  existing_item=none
+2026-12-22 23:45:47  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/1912.04958  budget=[tokens=34247 cost=$0.0685]
+2026-12-22 23:48:06  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=5  url=https://arxiv.org/html/1812.04948  reason=JSON parse error: The provided list appears to be a collection of research papers related to Gener
+2026-12-22 23:48:06  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/1812.04948  JSON parse error: The provided list appears to be a collection of research paper
+2026-12-22 23:48:10  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/1912.04958  relevant=True  score=0.9000  reason=The content is directly related to AI/ML research, specifically generative models and image synthesis, which are relevant to the topic of AI ML Research.  budget=[tokens=40847 cost=$0.0817]
+2026-12-22 23:48:10  DEBUG     tipster.scheduler                    SAVED  item_id=6  url=https://arxiv.org/html/1912.04958  score=0.9000  is_new_source=False  text_len=71364
+2026-12-22 23:48:10  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/1912.04958  score=0.9000  score=0.90 — saved
+2026-12-22 23:48:10  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/1912.04958  candidates=20
+2026-12-22 23:48:10  DEBUG     tipster.link_scorer                  Link discovery: 4 candidates from https://arxiv.org/html/1912.04958
+2026-12-22 23:48:10  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=6  url=https://arxiv.org/html/1912.04958  text_len=71364  hint=''
+2026-12-22 23:48:41  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/1912.04958v2  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:48:41  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/pdf/1912.04958v2  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:48:41  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/html/1912.04958v2/__stdout.txt  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:48:41  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/1912.04958  budget=[tokens=42984 cost=$0.0860]
+2026-12-22 23:48:41  DEBUG     tipster.scheduler                    FETCH  url_id=8  https://arxiv.org/html/2106.09685
+2026-12-22 23:48:41  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/2106.09685  fetching…
+2026-12-22 23:48:43  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/2106.09685  http=200  ok=True  text_len=87201  hash=6632d2c9aeb70961
+2026-12-22 23:48:43  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/2106.09685  hash=6632d2c9aeb70961  existing_item=none
+2026-12-22 23:48:43  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/2106.09685  budget=[tokens=42984 cost=$0.0860]
+2026-12-22 23:49:05  DEBUG     tipster.events                       [scheduler_tick]  scheduler tick — queued 28 new URL(s) (queue depth: 77) [tokens=42984/500000  cost=$0.0860/$0.50]
+2026-12-22 23:49:08  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=6  url=https://arxiv.org/html/1912.04958  reason=JSON parse error: This is a long and technical text that appears to be a research paper on a deep 
+2026-12-22 23:49:08  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/1912.04958  JSON parse error: This is a long and technical text that appears to be a researc
+2026-12-22 23:49:37  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/2106.09685  relevant=True  score=0.9000  reason=The text discusses a novel approach to adapting large language models for downstream tasks, which is a key area of research in natural language processing and machine learning.  budget=[tokens=46497 cost=$0.0930]
+2026-12-22 23:49:37  DEBUG     tipster.scheduler                    SAVED  item_id=7  url=https://arxiv.org/html/2106.09685  score=0.9000  is_new_source=False  text_len=87201
+2026-12-22 23:49:37  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/2106.09685  score=0.9000  score=0.90 — saved
+2026-12-22 23:49:37  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/2106.09685  candidates=46
+2026-12-22 23:49:37  DEBUG     tipster.link_scorer                  Link discovery: 28 candidates from https://arxiv.org/html/2106.09685
+2026-12-22 23:49:37  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=7  url=https://arxiv.org/html/2106.09685  text_len=87201  hint=''
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/2106.09685v2  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://github.com/microsoft/LoRA  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/pdf/2106.09685v2  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/2012.13255  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1905.10337  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1811.03962  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/2005.14165  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://dx.doi.org/10.18653/v1/S17-2001  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://doi.org/10.1145/1390156.1390177  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1810.04805  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/I05-5002  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1911.12237  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://doi.org/10.1145/1390156.1390204  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/2101.00121  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1902.00751  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/2104.08691  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1804.08838  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/2101.00190  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/2020.findings-emnlp.41  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/2103.10385  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1806.03822  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1705.08045  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/D13-1170  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://www.aclweb.org/anthology/N18-1101  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://www.aclweb.org/anthology/2020.emnlp-demos.6  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/2011.14522  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1709.00103  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/html/2106.09685v2/__stdout.txt  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:50:40  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/2106.09685  budget=[tokens=50674 cost=$0.1013]
+2026-12-22 23:50:40  DEBUG     tipster.scheduler                    FETCH  url_id=9  https://arxiv.org/html/2307.09288
+2026-12-22 23:50:40  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/2307.09288  fetching…
+2026-12-22 23:50:42  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/2307.09288  http=200  ok=True  text_len=250073  hash=3966717d5be6a277
+2026-12-22 23:50:42  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/2307.09288  hash=3966717d5be6a277  existing_item=none
+2026-12-22 23:50:42  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/2307.09288  budget=[tokens=50674 cost=$0.1013]
+2026-12-22 23:50:56  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=7  url=https://arxiv.org/html/2106.09685  reason=JSON parse error: This text appears to be a continuation of a research paper or a technical report
+2026-12-22 23:50:56  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/2106.09685  JSON parse error: This text appears to be a continuation of a research paper or 
+2026-12-22 23:51:20  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/2307.09288  relevant=True  score=0.9000  reason=The content is directly related to AI ML research, specifically large language models, fine-tuning, and safety improvements.  budget=[tokens=53889 cost=$0.1078]
+2026-12-22 23:51:20  DEBUG     tipster.scheduler                    SAVED  item_id=8  url=https://arxiv.org/html/2307.09288  score=0.9000  is_new_source=False  text_len=250073
+2026-12-22 23:51:20  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/2307.09288  score=0.9000  score=0.90 — saved
+2026-12-22 23:51:20  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/2307.09288  candidates=47
+2026-12-22 23:51:20  DEBUG     tipster.link_scorer                  Link discovery: 27 candidates from https://arxiv.org/html/2307.09288
+2026-12-22 23:51:20  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=8  url=https://arxiv.org/html/2307.09288  text_len=250073  hint=''
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/2307.09288v2  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/pdf/2307.09288v2  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://ai.meta.com/resources/models-and-libraries/llama  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://ai.meta.com/llama  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://github.com/facebookresearch/llama  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://sustainability.fb.com/2021-sustainability-report  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://openai.com/blog/chatgpt-plugins  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1607.04606  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://lmsys.org/blog/2023-03-30-vicuna  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/2021.acl-long.565  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/2021.emnlp-main.98  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://proceedings.mlr.press/v162/du22c.html  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://doi.org/10.5281/zenodo.5371628  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://huggingface.co/datasets/Dahoas/synthetic-instruct-gptj-pairwise  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://openreview.net/forum?id=rygGQyrFvH  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://huggingface.co/datasets/HuggingFaceH4/stack-exchange-preferences  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://ai.facebook.com/blog/ai-rsc  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  http://arxiv.org/abs/1810.03993  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://doi.org/10.48550/arXiv.2303.08774  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://proceedings.mlr.press/v119/scialom20a.html  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/2022.emnlp-main.823  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://aclanthology.org/2022.gebnlp-1.13  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://github.com/tatsu-lab/stanford_alpaca  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://openreview.net/forum?id=gEZrGCozdqR  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://ai.meta.com/resources/models-and-libraries/llama-downloads  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:52:24  DEBUG     tipster.events                       [link_discovered]  https://ai.meta.com/llama/responsible-user-guide  score=1.0000  recrawl=periodic every 1h → queued
+2026-12-22 23:52:24  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/2307.09288  budget=[tokens=58083 cost=$0.1162]
+2026-12-22 23:52:24  DEBUG     tipster.scheduler                    FETCH  url_id=10  https://arxiv.org/html/2310.06825
+2026-12-22 23:52:24  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/2310.06825  fetching…
+2026-12-22 23:52:24  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/2310.06825  http=200  ok=True  text_len=21505  hash=68ffb3abec21612b
+2026-12-22 23:52:24  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/2310.06825  hash=68ffb3abec21612b  existing_item=none
+2026-12-22 23:52:24  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/html/2310.06825  budget=[tokens=58083 cost=$0.1162]
+2026-12-22 23:52:46  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=8  url=https://arxiv.org/html/2307.09288  reason=JSON parse error: The analysis suggests that only two datasets, HellaSwag and MMLU-Humanities, app
+2026-12-22 23:52:46  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/2307.09288  JSON parse error: The analysis suggests that only two datasets, HellaSwag and MM
+2026-12-22 23:53:16  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/html/2310.06825  relevant=True  score=0.9000  reason=The content excerpt discusses a new language model, Mistral 7B, and its performance and efficiency, which is relevant to the topic of AI ML research.  budget=[tokens=61525 cost=$0.1231]
+2026-12-22 23:53:16  DEBUG     tipster.scheduler                    SAVED  item_id=9  url=https://arxiv.org/html/2310.06825  score=0.9000  is_new_source=False  text_len=21505
+2026-12-22 23:53:16  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/html/2310.06825  score=0.9000  score=0.90 — saved
+2026-12-22 23:53:16  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/html/2310.06825  candidates=27
+2026-12-22 23:53:16  DEBUG     tipster.link_scorer                  Link discovery: 11 candidates from https://arxiv.org/html/2310.06825
+2026-12-22 23:53:16  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=9  url=https://arxiv.org/html/2310.06825  text_len=21505  hint=''
+2026-12-22 23:53:55  DEBUG     tipster.events                       [link_discovered]  https://arxiv.org/abs/2310.06825v1  score=1.0000  recrawl=one_time → queued
+2026-12-22 23:53:55  DEBUG     tipster.events                       [link_discovered]  https://github.com/mistralai/mistral-src  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:53:55  DEBUG     tipster.events                       [link_discovered]  https://mistral.ai/news/announcing-mistral-7b/  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:53:55  DEBUG     tipster.events                       [link_discovered]  https://github.com/skypilot-org/skypilot  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:53:55  DEBUG     tipster.events                       [link_discovered]  https://huggingface.co/mistralai  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:53:55  DEBUG     tipster.events                       [link_discovered]  https://llmboxing.com/leaderboard  score=1.0000  recrawl=periodic every 24h → queued
+2026-12-22 23:53:55  DEBUG     tipster.events                       [link_discovered]  https://github.com/facebookresearch/xformers  score=1.0000  recrawl=periodic every 720h → queued
+2026-12-22 23:53:55  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://arxiv.org/html/2310.06825  budget=[tokens=64535 cost=$0.1291]
+2026-12-22 23:53:55  DEBUG     tipster.scheduler                    FETCH  url_id=5  https://arxiv.org/html/2303.08774
+2026-12-22 23:53:55  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/html/2303.08774  fetching…
+2026-12-22 23:53:56  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/html/2303.08774  http=200  ok=True  text_len=102688  hash=45c09ed3fcb72e07
+2026-12-22 23:53:56  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/html/2303.08774  hash=45c09ed3fcb72e07  existing_item=4
+2026-12-22 23:53:56  DEBUG     tipster.events                       [crawl_skip]  https://arxiv.org/html/2303.08774  unchanged (interval doubled to 5400s)
+2026-12-22 23:53:56  DEBUG     tipster.scheduler                    FETCH  url_id=11  https://info.arxiv.org/about
+2026-12-22 23:53:56  DEBUG     tipster.events                       [crawl_start]  https://info.arxiv.org/about  fetching…
+2026-12-22 23:53:59  DEBUG     tipster.scheduler                    FETCH DONE  url=https://info.arxiv.org/about  http=200  ok=True  text_len=2255  hash=50e94a0304553586
+2026-12-22 23:53:59  DEBUG     tipster.scheduler                    NOVELTY  url=https://info.arxiv.org/about  hash=50e94a0304553586  existing_item=none
+2026-12-22 23:53:59  DEBUG     tipster.scheduler                    TRIAGE START  url=https://info.arxiv.org/about  budget=[tokens=64535 cost=$0.1291]
+2026-12-22 23:54:05  DEBUG     tipster.events                       [scheduler_tick]  scheduler tick — queued 62 new URL(s) (queue depth: 135) [tokens=64535/500000  cost=$0.1291/$0.50]
+2026-12-22 23:54:33  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=9  url=https://arxiv.org/html/2310.06825  reason=JSON parse error: The provided list appears to be a collection of research papers related to natur
+2026-12-22 23:54:33  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/html/2310.06825  JSON parse error: The provided list appears to be a collection of research paper
+2026-12-22 23:54:55  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://info.arxiv.org/about  relevant=True  score=0.9000  reason=The content is directly related to AI ML research, specifically discussing the platform's services, history, and governance, which are all relevant to the field.  budget=[tokens=68145 cost=$0.1363]
+2026-12-22 23:54:55  DEBUG     tipster.scheduler                    SAVED  item_id=10  url=https://info.arxiv.org/about  score=0.9000  is_new_source=True  text_len=2255
+2026-12-22 23:54:55  DEBUG     tipster.events                       [triage_relevant]  https://info.arxiv.org/about  score=0.9000  score=0.90 — saved  [new source]
+2026-12-22 23:54:55  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://info.arxiv.org/about  candidates=97
+2026-12-22 23:54:55  DEBUG     tipster.link_scorer                  Link discovery: 40 candidates from https://info.arxiv.org/about
+2026-12-22 23:54:55  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=10  url=https://info.arxiv.org/about  text_len=2255  hint=''
+2026-12-22 23:55:23  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=10  url=https://info.arxiv.org/about  reason=JSON parse error: {
+  "page_type": "article",
+  "title": "arXiv: A Pioneer in Digital Open Access"
+2026-12-22 23:55:23  DEBUG     tipster.events                       [extract_error]  https://info.arxiv.org/about  JSON parse error: {
+  "page_type": "article",
+  "title": "arXiv: A Pioneer in Di
+2026-12-22 23:56:11  WARNING   tipster.link_scorer                  Content-aware link selection parse error: Unterminated string starting at: line 36 column 11 (char 3318) — raw: [
+  {"url": "https://github.com/arXiv/arxiv-docs", "recrawl": false, "interval_hours": 24},
+  {"url": "https://info.arxi
+2026-12-22 23:56:11  DEBUG     tipster.scheduler                    LINK DISCOVERY DONE  source=https://info.arxiv.org/about  budget=[tokens=72038 cost=$0.1441]
+2026-12-22 23:56:11  DEBUG     tipster.scheduler                    FETCH  url_id=12  https://arxiv.org/
+2026-12-22 23:56:11  DEBUG     tipster.events                       [crawl_start]  https://arxiv.org/  fetching…
+2026-12-22 23:56:11  DEBUG     tipster.scheduler                    FETCH DONE  url=https://arxiv.org/  http=200  ok=True  text_len=5743  hash=77aff22826a5f60c
+2026-12-22 23:56:11  DEBUG     tipster.scheduler                    NOVELTY  url=https://arxiv.org/  hash=77aff22826a5f60c  existing_item=none
+2026-12-22 23:56:11  DEBUG     tipster.scheduler                    TRIAGE START  url=https://arxiv.org/  budget=[tokens=72038 cost=$0.1441]
+2026-12-22 23:56:17  DEBUG     tipster.scheduler                    TRIAGE RESULT  url=https://arxiv.org/  relevant=True  score=0.5000  reason=Content excerpt mentions arXiv, a platform that hosts scholarly articles in computer science, which is related to AI/ML research.  budget=[tokens=72953 cost=$0.1459]
+2026-12-22 23:56:17  DEBUG     tipster.scheduler                    SAVED  item_id=11  url=https://arxiv.org/  score=0.5000  is_new_source=False  text_len=5743
+2026-12-22 23:56:17  DEBUG     tipster.events                       [triage_relevant]  https://arxiv.org/  score=0.5000  score=0.50 — saved
+2026-12-22 23:56:17  DEBUG     tipster.scheduler                    LINK DISCOVERY  source=https://arxiv.org/  candidates=251
+2026-12-22 23:56:17  DEBUG     tipster.link_scorer                  Link discovery: 40 candidates from https://arxiv.org/
+2026-12-22 23:56:17  DEBUG     tipster.extractor                    EXTRACT START  worker=0  item_id=11  url=https://arxiv.org/  text_len=5743  hint=''
+2026-12-22 23:57:31  DEBUG     tipster.extractor                    EXTRACT FAILED  item_id=11  url=https://arxiv.org/  reason=JSON parse error: Here is the extracted data in JSON format:
+
+```json
+{
+  "page_type": "list",
+  "
+2026-12-22 23:57:31  DEBUG     tipster.events                       [extract_error]  https://arxiv.org/  JSON parse error: Here is the extracted data in JSON format:
+
+```json
+{
+  "page_

@@ -18,13 +18,50 @@ Tipster is a long-running service that autonomously monitors the web on a topic 
 ## Requirements
 
 - Python 3.11+
-- Redis (for task queue)
-- An LLM provider API key (or a local model via Ollama)
+- An OpenAI-compatible LLM provider for real onboarding, triage, extraction, and feedback features
+- No Redis server is required by the current implementation; Redis/Celery dependencies are retained for planned future queue work
+- SQLite is used by default and requires no external database server
 
 ## Installation
 
+macOS (Apple Silicon):
+
 ```bash
-pip install -e .
+uv python install 3.11
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python -e .
+uv pip install --python .venv/bin/python pytest ruff
+cp .env.example .env
+```
+
+Edit `.env` and set `OPENAI_API_KEY` and `OPENAI_API_BASE` for your provider. Never commit `.env`.
+
+### Verified Ollama setup
+
+With Ollama running locally on port `11434`, use:
+
+```dotenv
+OPENAI_API_KEY=ollama
+OPENAI_API_BASE=http://localhost:11434/v1
+TIPSTER_MODEL=openai/llama3.2
+```
+
+The LiteLLM model name is `openai/llama3.2`. Ollama does not require a real API key, but LiteLLM's OpenAI-compatible client requires a non-empty placeholder key.
+
+## Local verification
+
+```bash
+.venv/bin/python -m pytest -q
+.venv/bin/ruff check tipster tests
+```
+
+Real LLM and network tests are opt-in:
+
+```bash
+TIPSTER_REAL_LLM_TESTS=1 TIPSTER_TEST_LLM_API_KEY=... TIPSTER_TEST_API_BASE=https://provider.example/v1 \
+  .venv/bin/python -m pytest -q
+
+TIPSTER_REAL_NETWORK_TESTS=1 .venv/bin/python -m pytest -q
 ```
 
 ## Quick Start

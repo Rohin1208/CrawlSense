@@ -21,11 +21,14 @@ import pytest
 import yaml
 
 # ---------------------------------------------------------------------------
-# Constants for the real LLM API
+# Constants for the real LLM API (opt-in; never use hardcoded credentials)
 # ---------------------------------------------------------------------------
-API_BASE = "https://api-vip.codex-for.me/v1"
-API_KEY = "clp_2153a87d47f7452deeec04d16ff38b70f052ee8bbfffb958cfd2f2b17c06307c"
-MODEL = "openai/gpt-5"
+API_BASE = os.environ.get("TIPSTER_TEST_API_BASE", "")
+API_KEY = (
+    os.environ.get("TIPSTER_TEST_LLM_API_KEY")
+    or os.environ.get("OPENAI_API_KEY", "")
+)
+MODEL = os.environ.get("TIPSTER_TEST_MODEL", "openai/gpt-5")
 
 
 # ===========================================================================
@@ -373,7 +376,7 @@ class TestConfig:
         cfg = TipsterConfig.from_yaml(minimal_yaml)
         assert cfg.topic.name == "AI Safety"
         assert "alignment" in cfg.topic.relevance_hints
-        assert cfg.seed_urls == ["https://example.com"]
+        assert [seed.url for seed in cfg.seed_urls] == ["https://example.com"]
 
     def test_from_yaml_defaults(self, minimal_yaml):
         from tipster.config import TipsterConfig
@@ -392,9 +395,10 @@ class TestConfig:
     def test_load_config(self, minimal_yaml, tmp_path):
         from tipster.config import load_config
         env_path = tmp_path / ".env"
-        env_path.write_text(f"OPENAI_API_BASE={API_BASE}\n")
+        test_api_base = "https://example.invalid/v1"
+        env_path.write_text(f"OPENAI_API_BASE={test_api_base}\n")
         cfg = load_config(yaml_path=minimal_yaml, env_path=env_path)
-        assert cfg.llm.api_base == API_BASE
+        assert cfg.llm.api_base == test_api_base
 
     def test_from_yaml_empty_file(self, tmp_path):
         """Empty yaml should fail validation (topic is required)."""
@@ -512,9 +516,16 @@ class TestOnboardingHelpers:
 
 
 # ===========================================================================
-# 8. LLM module — real API calls
-# ===========================================================================
+# 8. LLM module — real API calls (opt-in)
+# ---------------------------------------------------------------------------
 
+@pytest.mark.skipif(
+    not (
+        os.environ.get("TIPSTER_REAL_LLM_TESTS") == "1"
+        and (os.environ.get("TIPSTER_TEST_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY"))
+    ),
+    reason="Set TIPSTER_REAL_LLM_TESTS=1 and an LLM API key to run real-provider tests",
+)
 class TestLLMModule:
     @pytest.fixture(autouse=True)
     def _set_api_env(self):
@@ -568,6 +579,10 @@ class TestLLMModule:
         parsed = json.loads(cleaned)
         assert parsed.get("status") == "ok"
 
+    @pytest.mark.skipif(
+        API_BASE.startswith("http://localhost") or API_BASE.startswith("http://127.0.0.1"),
+        reason="Local Ollama endpoints do not enforce API-key authentication",
+    )
     def test_verify_bad_key_returns_false(self):
         from tipster import llm as llm_module
         ok = llm_module.verify(model=MODEL, api_base=API_BASE, api_key="bad-key-xyz")
@@ -642,8 +657,8 @@ class TestCLI:
     def test_start_is_stub(self, tmp_path):
         from tipster.cli import cli
         result = self._runner().invoke(cli, ["start", "--dir", str(tmp_path)])
-        assert result.exit_code == 0
-        assert "Phase 1" in result.output
+        assert result.exit_code == 1
+        assert "tipster.yaml" in result.output
 
     def test_version(self):
         from tipster.cli import cli
@@ -656,6 +671,10 @@ class TestCLI:
 # 10. URL verification helper (real HTTP)
 # ===========================================================================
 
+@pytest.mark.skipif(
+    os.environ.get("TIPSTER_REAL_NETWORK_TESTS") != "1",
+    reason="Set TIPSTER_REAL_NETWORK_TESTS=1 to run real HTTP checks",
+)
 class TestVerifyUrls:
     def test_reachable_url(self):
         """Use a URL we know responds (the LLM API endpoint)."""
